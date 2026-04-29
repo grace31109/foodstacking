@@ -1,6 +1,7 @@
 package food_stacking;
 
 import java.awt.Graphics;
+import java.awt.Image;
 
 public class FallingItem // Represents an ingredient or “hazard” that falls from the top of the screen
 {
@@ -10,6 +11,7 @@ public class FallingItem // Represents an ingredient or “hazard” that falls 
     private int speed;
     private int column;
     private int columnWidth;
+    private Image image;
 
     public FallingItem(String type, int column, int speed, int columnWidth) {
         this.type = type;
@@ -24,7 +26,7 @@ public class FallingItem // Represents an ingredient or “hazard” that falls 
     }
 
     public void draw(Graphics g) {
-        g.drawString(type, x, y, null);
+        g.drawImage(image, x, y, null);
     }
 
     public String getType() {
