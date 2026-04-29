@@ -1,5 +1,6 @@
-
+package food_stacking;
 import java.util.ArrayList;
+import java.util.Stack;
 
 public class GameEngine{
         
@@ -15,14 +16,14 @@ public class GameEngine{
     private int numColumns;
     private GamePanel UI;
     private boolean finishedone;
+    private String[] allItems = {"topBun", "patty", "cheese", "lettuce", "tomato", "X", "bottomBun"};
+	private String[] ingredients = {"patty", "cheese", "lettuce", "tomato"};
 
 public GameEngine(int level, int character){
 	Items = new ArrayList<>();
 	player = new Player(0); 
 	Score = 0;
 	gameOver = false;
-	private String[] allItems = new String{“topBun”, “patty”, “cheese”, “lettuce”, “tomato”, “X”, “bottomBun”};
-	private String[] ingredients = new String{“patty”, “cheese”, “lettuce”, “tomato”};
 	Burger = new BurgerStack();
 	UI = new GamePanel(400,100);
 	if (level == 1)
@@ -82,7 +83,7 @@ public void resetGame()
 	gameOver = false;
 	won = false;
 	Items.clear();
-	Burger.clear();
+	Burger.();
 	player.resetPlayer();
 }
 
@@ -104,7 +105,7 @@ public void generateRecipe(int length)
 public void spawnItem()
 {
 	int column = (int) (Math.random() * numColumns) + 1;
-	String type = “”;
+	String type = "";
     double rand = Math.random();
 
     if   (rand < 0.6)
@@ -115,7 +116,7 @@ public void spawnItem()
         type = allItems[index];	
     }
     else
-        type = “X”;
+        type = "X";
 
     FallingItem food = new FallingItem(type, column, getSpeed(), columnWidth);
         Items.add(food);

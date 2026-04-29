@@ -32,6 +32,10 @@ public class BurgerStack { //Uses a Stack to store burger ingredients in order a
         return burger.isEmpty();
     }
 
+    public void clear() {
+        burger.clear();
+    }
+
     public boolean matchesOrder(String[] order) {
         if (burger.size() != order.length)
             return false;
