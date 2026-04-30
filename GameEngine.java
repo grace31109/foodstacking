@@ -1,44 +1,79 @@
 
 import java.util.ArrayList;
 
+import food_stacking.FallingItem;
+
 public class GameEngine{
         
     private ArrayList<FallingItem> Items;
     private Player player;
     private BurgerStack Burger;
+
     private int level;
+    private int speed;
     private int Score;
+    private int highScore =0;
     private boolean gameOver;
     private boolean won;
+
     private String[] recipe;
-    private int currentIndex;// what is this?
-    private int numColumns;
+    private int numFoodfill;
+
+    private int currentIndex;
+    
     private GamePanel UI;
     private boolean finishedone;
-    private String[] allItems = {"topBun", "patty", "cheese", "lettuce", "tomato", "X", "bottomBun"};
+    private String[] allItems = {"topBun", "patty", "cheese", "lettuce", "tomato", "bottomBun"};
 	private String[] ingredients = {"patty", "cheese", "lettuce", "tomato"};
+    
     private int gamewidth;
+    private int columnWidth;
+    private int numColumns;
+
 public GameEngine(int level, int character){
 	Items = new ArrayList<>();
 	player = new Player(0); 
 	Score = 0;
+    this.level = level;
 	gameOver = false;
+    won = false;
+    finishedone = false;
+
 	Burger = new BurgerStack();
+
 	UI = new GamePanel(400,100);
 	if (level == 1)
 		numColumns = 4;
 	else{
 		numColumns = 6;}
+    speed = level * 5;
     currentIndex = 0;
-    won = false;
-    finishedone = false;
     gamewidth = 400;
     UI = new GamePanel(gamewidth, 100);
+    columnWidth = gamewidth/numColumns;
+    numFoodfill = 4 + level;
+}
+
+public int getColumnWidth(){
+    return columnWidth;
+}
+public int getGameWidth(){
+    return gamewidth;
+}
+public int getHighScore(){
+    return highScore;
+}
+public int getSpeed(){
+    return speed;
+}
+public GamePanel getUI(){
+    return UI;
 }
 
 public void startGame(){
 	gameOver = false;
 	won = false;
+    generateRecipe(numFoodfill);
     return;
 }
 public void updateGame(){
@@ -46,26 +81,36 @@ public void updateGame(){
 	if(gameOver){
 		return;
 	}
-    spawnItem();
+    int spawnnumb;
+    if( level<3){
+        spawnnumb = level;
+    }
+    else{
+        spawnnumb = 3;
+    }
+    for(int i = 0; i<spawnnumb; i++){
+        spawnItem();}
+
+    for(FallingItem i: Items){
+        i.setY(i.getY() + speed);	//change with speed
+    }
+    
 	if(checkCollisions()){
 		Score += 50;
 	}
 	if(finished()){
         Score += 500;
         Burger.clear();
-        generateRecipe(5);// do this for different leves
+        generateRecipe(numFoodfill);// do this for different leves
         finishedone = true; 
 	
-    }
-    for(FallingItem i: Items){
-        i.setY(i.getY() + 5);	//change with speed
     }
     tooMuchFood();
     checkWin();
     removeMissedItems();
     UI.repaint(); 
 
-    Boolean points = checkCollisions();
+    Boolean points = finished();
     if(points){
         Score += 100;
     }
@@ -73,7 +118,9 @@ public void updateGame(){
 
 public void resetGame()
 {
-	Score = 0;
+	if(Score>highScore){
+        highScore = Score;
+    }    Score = 0;
 	level = 1;
 	currentIndex = 0;
 	
@@ -101,7 +148,7 @@ public void generateRecipe(int length)
 
 public void spawnItem()
 {
-	int column = (int) (Math.random() * numColumns) + 1;
+	int column = (int) (Math.random() * numColumns); //changed so column starts at 0;
 	String type = "";
     double rand = Math.random();
 
@@ -118,14 +165,12 @@ public void spawnItem()
     FallingItem food = new FallingItem(type, column, getSpeed(), columnWidth);
         Items.add(food);
 }
-public int PlayerGetColumn(){
-    player.getX();
-    //FIx this 
-}
 
 public boolean checkCollisions(){
-	for(FallingItem food: Items){
-        if(food.getY()<20&&food.getY()>2&&player.getX() == food.getColumn()){
+	for(int i = Items.size()-1; i>=0; i--){
+        FallingItem food = Items.get(i);
+        if(food.getY()<20&&food.getY()>2&&player.getColumn() == food.getColumn()){
+            Items.remove(i);
             return handleCollide(food);
 
         }
@@ -134,12 +179,13 @@ public boolean checkCollisions(){
 }
 public boolean handleCollide(FallingItem f){
     if(f.getType().equals("X")){
-        Burger.popIngredient();}
-    if(currentIndex>0){
-        currentIndex --;
-        
+        Burger.popIngredient();
+        if(currentIndex>0){
+            currentIndex --;
+        }
         return false;
-    }	
+    	
+    }
 
     else{
         Burger.pushIngredient(f.getType());
@@ -150,28 +196,32 @@ public boolean handleCollide(FallingItem f){
 public void tooMuchFood(){
 	if(Burger.size()>20){
 		while(!Burger.isEmpty()){
-			Burger.popIngredient();
+			Burger.popIngredient();//maybe change to imediately lose
 		}
     }
 }
 public boolean finished(){
     return Burger.matchesOrder(recipe);
 }
-public void increaseDifficulty() {}//do this if we have time later
+public void increaseDifficulty() {
+    level ++;
+}//do this if we have time later
 
 public void removeMissedItems(){
-	for (FallingItem I: Items){
-		if(I.getY()>UI.getHeight()){
-			Items.remove(I);
+	for (int i = Items.size() -1; i>=0; i --){
+		if(Items.get(i).getY()>UI.getHeight()){
+			Items.remove(i);
 		}
 	}
 }
 public void checkWin(){
 	if( level == 1&& Score > 600&&finishedone){
 		System.out.println("h");
+        gameOver = true;
     }
 	if(level == 2 && Score>800&&finishedone){
-		System.out.println("yay you finished this");
+		gameOver = true;
+        System.out.println("yay you finished this");
 }
 }
 
