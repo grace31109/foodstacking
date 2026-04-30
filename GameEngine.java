@@ -17,7 +17,7 @@ public class GameEngine{
     private boolean finishedone;
     private String[] allItems = {"topBun", "patty", "cheese", "lettuce", "tomato", "X", "bottomBun"};
 	private String[] ingredients = {"patty", "cheese", "lettuce", "tomato"};
-
+    private int gamewidth;
 public GameEngine(int level, int character){
 	Items = new ArrayList<>();
 	player = new Player(0); 
@@ -32,12 +32,10 @@ public GameEngine(int level, int character){
     currentIndex = 0;
     won = false;
     finishedone = false;
-    UI = new GamePanel(400, 100);
+    gamewidth = 400;
+    UI = new GamePanel(gamewidth, 100);
 }
 
-public void heh(){
-    return;
-}
 public void startGame(){
 	gameOver = false;
 	won = false;
@@ -60,12 +58,12 @@ public void updateGame(){
 	
     }
     for(FallingItem i: Items){
-        i.setY(i.getY() + 5);	
+        i.setY(i.getY() + 5);	//change with speed
     }
     tooMuchFood();
     checkWin();
     removeMissedItems();
-    gamePanel.repaint(); 
+    UI.repaint(); 
 
     Boolean points = checkCollisions();
     if(points){
@@ -120,10 +118,14 @@ public void spawnItem()
     FallingItem food = new FallingItem(type, column, getSpeed(), columnWidth);
         Items.add(food);
 }
+public int PlayerGetColumn(){
+    player.getX();
+    //FIx this 
+}
 
 public boolean checkCollisions(){
 	for(FallingItem food: Items){
-        if(food.getY()<20&&food.getY()>2&&player.getX() == food.getX()){
+        if(food.getY()<20&&food.getY()>2&&player.getX() == food.getColumn()){
             return handleCollide(food);
 
         }
@@ -135,8 +137,9 @@ public boolean handleCollide(FallingItem f){
         Burger.popIngredient();}
     if(currentIndex>0){
         currentIndex --;
+        
+        return false;
     }	
-    return false;
 
     else{
         Burger.pushIngredient(f.getType());
