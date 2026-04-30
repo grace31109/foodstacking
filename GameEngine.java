@@ -123,7 +123,6 @@ public void resetGame()
 	if(Score>highScore){
         highScore = Score;
     }    Score = 0;
-	level = 1;
 	currentIndex = 0;
 	
 	gameOver = false;

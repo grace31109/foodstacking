@@ -24,7 +24,8 @@ public class Player { // Represents the player character and handles movement
     }
 
     public void resetPlayer() {
-        // pls do
+        x = 0;
+        column = 0;
     }
 
     public void moveLeft() {
