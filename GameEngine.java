@@ -17,10 +17,15 @@ public class GameEngine{
     private boolean won;
 
     private String[] recipe;
+<<<<<<< HEAD
     private int numFoodfill;
 
     private int currentIndex;
     
+=======
+    private int currentIndex;
+    private int numColumns;
+>>>>>>> 20dc2a4e69ec25c897dc8db730de37c5efbcac9f
     private GamePanel UI;
     private boolean finishedone;
     private String[] allItems = {"topBun", "patty", "cheese", "lettuce", "tomato", "bottomBun"};
@@ -133,7 +138,7 @@ public void resetGame()
 
 public void generateRecipe(int length)
 {
-	recipe = new String[length];
+	String recipe[] = new String[length];
 	recipe[0] = "topBun";
 	recipe[length - 1] = "bottomBun";
 
@@ -148,7 +153,11 @@ public void generateRecipe(int length)
 
 public void spawnItem()
 {
+<<<<<<< HEAD
 	int column = (int) (Math.random() * numColumns); //changed so column starts at 0;
+=======
+	int column = (int) (Math.random() * numColumns);
+>>>>>>> 20dc2a4e69ec25c897dc8db730de37c5efbcac9f
 	String type = "";
     double rand = Math.random();
 
@@ -156,13 +165,13 @@ public void spawnItem()
         type = recipe[currentIndex];
     else if (rand < 0.85)
     {
-        int index = (int) (Math.random() * (allItems.length - 1));
+        int index = (int) (Math.random() * (allItems.length));
         type = allItems[index];	
     }
     else
         type = "X";
 
-    FallingItem food = new FallingItem(type, column, getSpeed(), columnWidth);
+    FallingItem food = new FallingItem(type, column, speed, columnWidth);
         Items.add(food);
 }
 
