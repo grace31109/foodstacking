@@ -12,7 +12,7 @@ public class GameEngine{
     private boolean gameOver;
     private boolean won;
     private String[] recipe;
-    private int currentIndex;// what is this?
+    private int currentIndex;
     private int numColumns;
     private GamePanel UI;
     private boolean finishedone;
@@ -83,15 +83,15 @@ public void resetGame()
 	gameOver = false;
 	won = false;
 	Items.clear();
-	Burger.();
+	Burger.clear();
 	player.resetPlayer();
 }
 
 public void generateRecipe(int length)
 {
 	String recipe[] = new String[length];
-	recipe[0] = “topBun”;
-	recipe[length - 1] = “bottomBun”;
+	recipe[0] = "topBun";
+	recipe[length - 1] = "bottomBun";
 
 	for (int i = 1; i < length - 1; i++)
 	{
@@ -104,7 +104,7 @@ public void generateRecipe(int length)
 
 public void spawnItem()
 {
-	int column = (int) (Math.random() * numColumns) + 1;
+	int column = (int) (Math.random() * numColumns);
 	String type = "";
     double rand = Math.random();
 
@@ -112,13 +112,13 @@ public void spawnItem()
         type = recipe[currentIndex];
     else if (rand < 0.85)
     {
-        int index = (int) (Math.random() * (allItems.length - 1));
+        int index = (int) (Math.random() * (allItems.length));
         type = allItems[index];	
     }
     else
         type = "X";
 
-    FallingItem food = new FallingItem(type, column, getSpeed(), columnWidth);
+    FallingItem food = new FallingItem(type, column, getSpeed(), getColumnWidth());
         Items.add(food);
 }
 
@@ -132,7 +132,7 @@ public boolean checkCollisions(){
     return false;
 }
 public boolean handleCollide(FallingItem f){
-    if(f.getType().equals(“X”)){
+    if(f.getType().equals("X")){
         Burger.popIngredient();}
     if(currentIndex>0){
         currentIndex --;
