@@ -4,18 +4,21 @@ import javafx.scene.canvas.GraphicsContext; // drawing tool
 import javafx.scene.image.Image;
 
 public class Player { // Represents the player character and handles movement
-    private int x;
+    private int column;
 
     private double playerWidth = 70;
     private double playerHeight = 70;
-
+    private int x;
     private int speed;
+    private int columnWidth;
 
     private Image playerImage;
 
-    public Player ( int x) {
-        this.x = x;
-        this.speed = 25;
+    public Player ( int collumn, int columnWidth, int speed) {
+        column = collumn;
+        this.columnWidth = columnWidth;
+        x = 0;
+        this.speed = speed;
 	
 	    Image newImage = new Image("image/whateverthenameoftheimageis");
     }
@@ -29,6 +32,10 @@ public class Player { // Represents the player character and handles movement
         if (x < 0) { // don’t go off screen
             x = 0;
         }
+        column = (int) x/columnWidth;
+    }
+    public int getColumn(){
+        return (int) x/columnWidth;
     }
 
     public void moveRight() {
@@ -36,6 +43,7 @@ public class Player { // Represents the player character and handles movement
         if (x > screenWidth - playerWidth) { // so it don't go off screen on right side
             x = screenWidth - playerWidth;
         }
+        column = (int) x/columnWidth;
 
     }
 

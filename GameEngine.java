@@ -17,15 +17,10 @@ public class GameEngine{
     private boolean won;
 
     private String[] recipe;
-<<<<<<< HEAD
     private int numFoodfill;
 
     private int currentIndex;
-    
-=======
-    private int currentIndex;
-    private int numColumns;
->>>>>>> 20dc2a4e69ec25c897dc8db730de37c5efbcac9f
+
     private GamePanel UI;
     private boolean finishedone;
     private String[] allItems = {"topBun", "patty", "cheese", "lettuce", "tomato", "bottomBun"};
@@ -37,8 +32,7 @@ public class GameEngine{
 
 public GameEngine(int level, int character){
 	Items = new ArrayList<>();
-	player = new Player(0); 
-	Score = 0;
+    Score = 0;
     this.level = level;
 	gameOver = false;
     won = false;
@@ -57,6 +51,9 @@ public GameEngine(int level, int character){
     UI = new GamePanel(gamewidth, 100);
     columnWidth = gamewidth/numColumns;
     numFoodfill = 4 + level;
+    
+	player = new Player(0, columnWidth, 25);//  do later if want change speed with level 
+	
 }
 
 public int getColumnWidth(){
@@ -153,11 +150,8 @@ public void generateRecipe(int length)
 
 public void spawnItem()
 {
-<<<<<<< HEAD
-	int column = (int) (Math.random() * numColumns); //changed so column starts at 0;
-=======
-	int column = (int) (Math.random() * numColumns);
->>>>>>> 20dc2a4e69ec25c897dc8db730de37c5efbcac9f
+
+    int column = (int) (Math.random() * numColumns);
 	String type = "";
     double rand = Math.random();
 
@@ -178,7 +172,7 @@ public void spawnItem()
 public boolean checkCollisions(){
 	for(int i = Items.size()-1; i>=0; i--){
         FallingItem food = Items.get(i);
-        if(food.getY()<20&&food.getY()>2&&player.getColumn() == food.getColumn()){
+        if(food.getY()<player.getHeight()+5&&food.getY()>player.getHeight()/3&&player.getColumn() == food.getColumn()){
             Items.remove(i);
             return handleCollide(food);
 

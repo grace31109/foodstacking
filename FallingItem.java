@@ -17,7 +17,7 @@ public class FallingItem // Represents an ingredient or “hazard” that falls 
         this.type = type;
         this.column = column;
         this.speed = speed;
-        x = column * columnWidth;
+        x = column * columnWidth + (columnWidth - image.getWidth(null)) / 2;;
         y = 0;
     }
 
@@ -43,5 +43,20 @@ public class FallingItem // Represents an ingredient or “hazard” that falls 
 
     public void setY(int newY) {
         y = newY;
+    }
+
+    public int getColumn()
+    {
+        return column;
+    }
+
+    public int getWidth()
+    {
+        return image.getWidth(null);
+    }
+
+    public int getHeight()
+    {
+        return image.getHeight(null);
     }
 }
