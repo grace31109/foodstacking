@@ -1,6 +1,5 @@
-package food_stacking;
+
 import java.util.ArrayList;
-import java.util.Stack;
 
 public class GameEngine{
         
@@ -60,8 +59,8 @@ public void updateGame(){
         finishedone = true; 
 	
     }
-    for(fallingItem i: Items){
-        i.setY(i.getY + 5);	
+    for(FallingItem i: Items){
+        i.setY(i.getY() + 5);	
     }
     tooMuchFood();
     checkWin();
@@ -83,15 +82,15 @@ public void resetGame()
 	gameOver = false;
 	won = false;
 	Items.clear();
-	Burger.();
+	Burger.clear();
 	player.resetPlayer();
 }
 
 public void generateRecipe(int length)
 {
-	String recipe[] = new String[length];
-	recipe[0] = “topBun”;
-	recipe[length - 1] = “bottomBun”;
+	recipe = new String[length];
+	recipe[0] = "topBun";
+	recipe[length - 1] = "bottomBun";
 
 	for (int i = 1; i < length - 1; i++)
 	{
@@ -132,7 +131,7 @@ public boolean checkCollisions(){
     return false;
 }
 public boolean handleCollide(FallingItem f){
-    if(f.getType().equals(“X”)){
+    if(f.getType().equals("X")){
         Burger.popIngredient();}
     if(currentIndex>0){
         currentIndex --;
@@ -158,7 +157,7 @@ public boolean finished(){
 public void increaseDifficulty() {}//do this if we have time later
 
 public void removeMissedItems(){
-	for (fallingItem I: Items){
+	for (FallingItem I: Items){
 		if(I.getY()>UI.getHeight()){
 			Items.remove(I);
 		}
