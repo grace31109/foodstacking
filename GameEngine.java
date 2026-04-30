@@ -40,7 +40,6 @@ public GameEngine(int level, int character){
 
 	Burger = new BurgerStack();
 
-	UI = new GamePanel(400,100);
 	if (level == 1)
 		numColumns = 4;
 	else{
@@ -48,6 +47,7 @@ public GameEngine(int level, int character){
     speed = level * 5;
     currentIndex = 0;
     gamewidth = 400;
+
     UI = new GamePanel(gamewidth, 100);
     columnWidth = gamewidth/numColumns;
     numFoodfill = 4 + level;
