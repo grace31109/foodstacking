@@ -52,7 +52,7 @@ public GameEngine(int level, int character){
     columnWidth = gamewidth/numColumns;
     numFoodfill = 4 + level;
     
-	player = new Player(0, columnWidth, 25);//  do later if want change speed with level 
+	player = new Player(0, columnWidth, 25, gamewidth);//  do later if want change speed with level 
 	
 }
 

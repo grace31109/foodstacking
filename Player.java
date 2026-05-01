@@ -6,8 +6,8 @@ import javafx.scene.image.Image;
 public class Player { // Represents the player character and handles movement
     private int column;
 
-    private double playerWidth = 70;
-    private double playerHeight = 70;
+    private int playerWidth = 70;
+    private int playerHeight = 70;
     private int x;
     private int speed;
     private int columnWidth;
@@ -21,7 +21,7 @@ public class Player { // Represents the player character and handles movement
         x = 0;
         this.speed = speed;
         this.screenWidth = screenwidth;
-	    Image newImage = new Image("image/whateverthenameoftheimageis");
+	    playerImage = new Image("image/whateverthenameoftheimageis");
     }
 
     public void resetPlayer() {
@@ -50,7 +50,7 @@ public class Player { // Represents the player character and handles movement
     }
 
     public void draw(Graphics g) {
-        gc.drawImage(playerImage, x, y, width, height);
+        g.drawImage(playerImage, x, 0, playerWidth, playerHeight);//what is gc?
 
     }
 
