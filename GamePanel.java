@@ -1,11 +1,14 @@
 package food_stacking;
 
 import javafx.scene.layout.Pane;
+
+import javax.swing.plaf.PanelUI;
+
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 
-public class GamePanel extends Pane {
+public class GamePanel extends PanelUI {
     private Canvas canvas;
     private GraphicContext ahhh;
     private GameEngine game;
@@ -51,4 +54,11 @@ keyReleased(KeyEvent e) // detect key releases
 // r = right , l = left;
 
 keyTyped(KeyEvent e)
+
+public int getheight(){
+    return 1; //pls fix
+}
+public int getWidth(){
+    return 1; //pls fix
+}
 }

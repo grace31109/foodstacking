@@ -12,15 +12,16 @@ public class Player { // Represents the player character and handles movement
     private int speed;
     private int columnWidth;
     private int screenWidth;
-
+    private int character;
     private Image playerImage;
 
-    public Player ( int collumn, int columnWidth, int speed, int screenwidth) {
+    public Player (int Character, int collumn, int columnWidth, int speed, int screenwidth) {
         column = collumn;
         this.columnWidth = columnWidth;
         x = 0;
         this.speed = speed;
         this.screenWidth = screenwidth;
+        character = Character;
 	    playerImage = new Image("image/whateverthenameoftheimageis");
     }
 
